@@ -10,7 +10,7 @@ on:
       - feat/matrix-docker-build
 
 permissions:
-  contents: read
+  contents: read 
 
 jobs:
   lint-frontend:
