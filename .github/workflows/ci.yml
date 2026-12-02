@@ -15,7 +15,7 @@ permissions:
 jobs:
   lint-frontend:
     name: Frontend Lint, Build & Test
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -46,7 +46,7 @@ jobs:
   
   lint-backend:
      name: Backend Lint, Build & Test
-     runs-on: self-hosted
+     runs-on: ubuntu-latest
      steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -73,7 +73,7 @@ jobs:
    
 
   build-and-push:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         service: [frontend, backend]
