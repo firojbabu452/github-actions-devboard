@@ -1,7 +1,9 @@
 name: Go linter
 
 on:
-  workflow_dispatch:
+  schedule:
+    - cron: '46 15 * * *'
+      timezone: 'Asia/Kolkata'
 
 permissions:
   contents: read
