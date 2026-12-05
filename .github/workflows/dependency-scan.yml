@@ -1,0 +1,2 @@
+# Goal - i have to eensure the packages & dependencies used in the project are secure and up to date. This workflow will scan for vulnerabilities in the dependencies and alert if any are found.
+

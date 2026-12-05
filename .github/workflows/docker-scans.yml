@@ -1,0 +1,2 @@
+# Goal Ensure the docker images used in the project are secure and up to date. This workflow will scan for vulnerabilities in the docker images and alert if any are found.
+
