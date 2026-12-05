@@ -16,4 +16,4 @@ jobs:
 
   #Secret Scanning stage
   secret-scanning:
-    uses: ./.github/workflows/secret-scanning.yaml
+    uses: ./.github/workflows/secret-scanning.yml
