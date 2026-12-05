@@ -6,7 +6,7 @@ name: DevSecOps
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
 
