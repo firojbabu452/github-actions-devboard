@@ -13,3 +13,7 @@ jobs:
   #Code stage with shift left approach
   code-quality:
     uses: ./.github/workflows/code-quality.yaml
+
+  #Secret Scanning stage
+  secret-scanning:
+    uses: ./.github/workflows/secret-scanning.yaml
