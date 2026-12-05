@@ -3,12 +3,12 @@
 name: CD
 
 on: 
-    workflow_call:
-    workflow_run:
-        workflows: ["CI"]
-        types:
-            - completed
-        branches: [main,advanced]
+    # workflow_call:
+    # workflow_run:
+    #     workflows: ["CI"]
+    #     types:
+    #         - completed
+    #     branches: [main,advanced]
     workflow_dispatch:
      
 

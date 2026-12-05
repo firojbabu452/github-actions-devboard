@@ -1,0 +1,15 @@
+#Goal to run End to End security test on my running application to ensure it is free from OWAPS top 10 security issue
+
+
+name: DevSecOps
+ 
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+
+  #Code stage with shift left approach
+  code-quality:
+    uses: ./.github/workflows/code-quality.yaml

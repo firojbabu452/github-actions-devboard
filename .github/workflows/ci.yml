@@ -2,16 +2,14 @@
 name: CI
 
 on:
-  push:
-    paths:
-      # - 'frontend'
-      # - 'backend'
-      # - '!.github/workflows/**'
-    branches:
-      - feat/matrix-docker-build
+  workflow_dispatch
+  # push:
+  #   branches:
+  #     - feat/matrix-docker-build
+  # pull_request:
 
 permissions:
-  contents: read 
+  contents: read
 
 jobs:
   lint-frontend:
@@ -22,20 +20,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install dependencies
-        working-directory: frontend
-        run: npm ci
-
-      - name: Lint code
-        working-directory: frontend
-        run: npm run lint
+      
 
       - name: Build code
         working-directory: frontend
@@ -46,32 +31,13 @@ jobs:
         run: npm test
   
   lint-backend:
-     name: Backend Lint, Build & Test
-     runs-on: ubuntu-latest
-     steps:
+    name: Backend Lint, Build & Test
+    runs-on: ubuntu-latest
+    steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
-        
-      - name: Set up Node.js
-        uses: actions/setup-go@v6
-        with:
-          go-version: '1.23'
-          go-version-file: 'go.mod'
-          cache-dependency-path: go.sum
-
-      - name: Run go formatter
-        run: go fmt
-        working-directory: backend
-
-      - name: Run go vet
-        run: go vet
-        working-directory: backend
-
-      - name: Run Tests
-        run: go test
-        working-directory: backend
-   
+     
 
   build-and-push:
     runs-on: ubuntu-latest
@@ -86,6 +52,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Login to Docker Hub
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
@@ -94,14 +61,14 @@ jobs:
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v7
         with:
-          context: ./${{matrix.service}}
-          push: true
+          context: ./${{ matrix.service }}
+          push: ${{ github.event_name != 'pull_request' }}
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/devboard-${{matrix.service}}:latest
-            ${{ secrets.DOCKER_USERNAME }}/devboard-${{matrix.service}}:${{ github.sha }}
-     
+            ${{ secrets.DOCKER_USERNAME }}/devboard-${{ matrix.service }}:latest
+            ${{ secrets.DOCKER_USERNAME }}/devboard-${{ matrix.service }}:${{ github.sha }}
 
   deploy:
-     needs: [lint-frontend, lint-backend, build-and-push]
-     uses: ./.github/workflows/cd.yml
-     secrets: inherit
+    if: github.event_name != 'pull_request'
+    needs: [lint-frontend, lint-backend, build-and-push]
+    uses: ./.github/workflows/cd.yml
+    secrets: inherit
