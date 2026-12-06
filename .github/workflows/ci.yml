@@ -20,8 +20,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      
-
       - name: Build code
         working-directory: frontend
         run: npm run build
