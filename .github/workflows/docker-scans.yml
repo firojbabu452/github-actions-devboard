@@ -1,0 +1,20 @@
+name: Docker Scan
+
+on:
+ workflow_call:
+
+jobs:
+  docker-file-lint-scan:
+     runs-on: ubuntu-latest
+     strategy:
+        fail-fast: true
+        matrix:
+          service: [frontend, backend]
+     steps:
+       - name: Checkout code
+         uses: actions/checkout@v7
+
+       - name: ${{ matrix.service }} - Lint Dockerfile
+         uses: hadolint/hadolint-action@v2.7.0
+         with:
+           dockerfile: ${{ matrix.service }}/Dockerfile
