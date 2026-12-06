@@ -1,5 +1,5 @@
 # Stage 1 — build the app into static files
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -7,9 +7,11 @@ COPY . .
 RUN npm run build
 
 # Stage 2 — small image that only serves the build (no nginx)
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
-RUN npm install -g vite@6.4.6 && npm cache clean --force
+RUN apk update && apk upgrade && rm -rf /var/cache/apk/* \
+    && npm install -g npm@12.2.3 vite@8.4.1 \
+    && npm cache clean --force
 COPY --from=build /app/dist ./dist
 COPY vite.preview.config.js ./vite.config.js
 EXPOSE 4173
