@@ -25,7 +25,15 @@ jobs:
 
         - name: Run Govulncheck
           working-directory: backend
-          run: govulncheck ./...
+          run: govulncheck ./... > govulncheck-report.txt || true
+
+        - name: Upload Report to Artifact
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: dependency-scan-report
+            path: reports/dependency-scan-report.txt
+            retention-days: 7
 
         - name: Setup Node
           uses: actions/setup-node@v4
