@@ -1,5 +1,5 @@
 # Multi-stage: build with Go, then run the static binary in a minimal image.
-FROM golang:1.26-alpine AS builder
+FROM golang:1.26.10-alpine AS builder
 
 WORKDIR /app
 
