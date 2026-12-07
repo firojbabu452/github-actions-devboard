@@ -2,46 +2,23 @@
 name: CI
 
 on:
-  workflow_dispatch
-  # push:
-  #   branches:
-  #     - feat/matrix-docker-build
-  # pull_request:
+  workflow_call:
 
-permissions:
-  contents: read
 
 jobs:
-  lint-frontend:
-    name: Frontend Lint, Build & Test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Build code
-        working-directory: frontend
-        run: npm run build
-
-      - name: Run tests
-        working-directory: frontend
-        run: npm test
-  
-  lint-backend:
-    name: Backend Lint, Build & Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-     
-
-  build-and-push:
+  frontend:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: true
       matrix:
         service: [frontend, backend]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+  backend:
+    name: Backend Lint, Build & Test
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -64,9 +41,7 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/devboard-${{ matrix.service }}:latest
             ${{ secrets.DOCKER_USERNAME }}/devboard-${{ matrix.service }}:${{ github.sha }}
+     
+ 
 
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: [lint-frontend, lint-backend, build-and-push]
-    uses: ./.github/workflows/cd.yml
-    secrets: inherit
+    

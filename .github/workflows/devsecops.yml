@@ -1,8 +1,7 @@
-#Goal to run End to End security test on my running application to ensure it is free from OWAPS top 10 security issue
-
+# Goal: run end-to-end security tests and cover OWASP Top 10 issues.
 
 name: DevSecOps
- 
+
 on:
   push:
     branches:
@@ -13,6 +12,10 @@ jobs:
   #Code stage with shift left approach
   code-quality:
     uses: ./.github/workflows/code-quality.yaml
+
+  # Unit and build tests
+  code-test:
+    uses: ./.github/workflows/code-test.yml
 
   #Secret Scanning stage
   secret-scanning:
@@ -26,13 +29,14 @@ jobs:
   docker-checks:
     uses: ./.github/workflows/docker-scans.yml
     secrets: inherit
-  
+
   #SonarQube Scanning stage
   sonar-checks:
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
 
-
-  # push-to-dockerhub:
-  #   uses: ./.github/workflows/push-to-dockerhub.yml
-  #   secrets: inherit
+  push-to-dockerhub:
+    uses: ./.github/workflows/docker-push.yml
+    needs: [code-quality, code-test, secret-scanning, dependency-checks, docker-checks, sonar-checks]
+    
+    secrets: inherit
