@@ -19,10 +19,20 @@ jobs:
     uses: ./.github/workflows/secret-scanning.yml
 
   #Dependency Scanning stage
-  dependency-scan:
+  dependency-checks:
     uses: ./.github/workflows/dependency-scan.yaml
 
   #Docker Scanning stage
-  docker-scan:
+  docker-checks:
     uses: ./.github/workflows/docker-scans.yml
+    secrets: inherit
+  
+  #SonarQube Scanning stage
+  sonar-checks:
+    uses: ./.github/workflows/sonar-scan.yml
+    secrets: inherit
+
+
+  push-to-dockerhub:
+    uses: ./.github/workflows/push-to-dockerhub.yml
     secrets: inherit
