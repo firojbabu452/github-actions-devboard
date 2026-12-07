@@ -40,3 +40,9 @@ jobs:
     needs: [code-quality, code-test, secret-scanning, dependency-checks, docker-checks]
     
     secrets: inherit
+
+
+  deploy:
+    uses: ./.github/workflows/deploy.yml
+    needs: [push-to-dockerhub]
+    secrets: inherit

@@ -7,7 +7,7 @@ on:
 jobs:
   build-and-push:
     name: Build and push ${{ matrix.service }}
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     strategy:
       fail-fast: true
       matrix:
