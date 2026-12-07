@@ -30,19 +30,29 @@ jobs:
         working-directory: frontend
         run: npm run build
 
+ 
   backend-tests:
-    name: Backend tests
-    runs-on: self-hosted
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
+   name: Backend tests
+   runs-on: self-hosted
 
-      - name: Set up Go
-        uses: actions/setup-go@v6
-        with:
-          go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
+   steps:
+    - name: Checkout Code
+      uses: actions/checkout@v7
 
-      - name: Test backend
-        working-directory: backend
-        run: go test ./...
+    - name: Set up Go
+      uses: actions/setup-go@v6
+      with:
+        go-version-file: backend/go.mod
+        cache: true
+        cache-dependency-path: backend/go.sum
+
+    - name: Download Go dependencies
+      working-directory: backend
+      run: |
+        go env
+        go mod download
+        go mod verify
+
+    - name: Test backend
+      working-directory: backend
+      run: go test -v ./...
