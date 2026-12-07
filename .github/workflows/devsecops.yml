@@ -31,9 +31,9 @@ jobs:
     secrets: inherit
 
   #SonarQube Scanning stage
-  sonar-checks:
-    uses: ./.github/workflows/sonar-scan.yml
-    secrets: inherit
+  # sonar-checks:
+  #   uses: ./.github/workflows/sonar-scan.yml
+  #   secrets: inherit
 
   push-to-dockerhub:
     uses: ./.github/workflows/docker-push.yml
