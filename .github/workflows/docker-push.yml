@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        service: [frontend, backend]
+        service: [frontend, backend]    
 
     steps:   
       - name: Checkout code
