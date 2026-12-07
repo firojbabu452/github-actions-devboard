@@ -1,25 +1,13 @@
-# Build stage
-FROM node:24 AS builder
-
+# Build the app into static files.
+FROM node:24-alpine AS build
 WORKDIR /app
-
 COPY package*.json ./
-
 RUN npm ci
-
 COPY . .
-
 RUN npm run build
 
-
-# Runtime stage
-FROM node:24-alpine AS runner
-
-WORKDIR /app
-
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/dist ./dist
-
+# Serve only the static build; Node and npm stay out of the runtime image.
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 4173
-
-CMD ["./node_modules/.bin/vite","preview","--host","0.0.0.0","--port","4173"]
