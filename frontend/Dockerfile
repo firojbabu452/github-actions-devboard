@@ -9,10 +9,9 @@ RUN npm run build
 # Stage 2 — small image that only serves the build (no nginx)
 FROM node:24-alpine
 WORKDIR /app
-RUN apk update && apk upgrade && rm -rf /var/cache/apk/* \
-    && npm install -g npm@12.2.3 vite@8.4.1 \
-    && npm cache clean --force
+RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
+COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY vite.preview.config.js ./vite.config.js
 EXPOSE 4173
-CMD ["vite", "preview", "--host", "0.0.0.0", "--port", "4173"]
+CMD ["./node_modules/.bin/vite", "preview", "--host", "0.0.0.0", "--port", "4173"]
